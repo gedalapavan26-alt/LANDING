@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#fafafa] text-zinc-900 overflow-x-hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-sans tracking-tight text-zinc-900;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto px-6 lg:px-12;
+  }
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white shadow-[0_8px_32px_0_rgba(31, 38, 135, 0.07)];
+  }
+
+  .btn-primary {
+    @apply relative overflow-hidden inline-flex items-center justify-center px-8 py-4 bg-brand-600 text-white font-semibold rounded-2xl transition-all duration-300 hover:bg-brand-700 active:scale-95;
+    box-shadow: 0 4px 12px rgba(45, 83, 254, 0.1);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 20px 40px -10px rgba(45, 83, 254, 0.3);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-white text-zinc-700 font-semibold rounded-2xl border border-zinc-200 shadow-sm transition-all duration-300 hover:bg-zinc-50 hover:border-zinc-300 active:scale-95;
+  }
+
+  .mesh-gradient {
+    background-color: #fafafa;
+    background-image:
+      radial-gradient(at 0% 0%, hsla(225, 100%, 95%, 1) 0, transparent 50%),
+      radial-gradient(at 50% 0%, hsla(240, 100%, 98%, 1) 0, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(215, 100%, 95%, 1) 0, transparent 50%);
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 bg-brand-50/80 backdrop-blur-sm border border-brand-100 rounded-full text-sm font-semibold text-brand-700;
+  }
+}
+
+::selection {
+  @apply bg-brand-100 text-brand-900;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-zinc-50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-200 border-4 border-solid border-zinc-50 rounded-full hover:bg-zinc-300 transition-colors;
+}
